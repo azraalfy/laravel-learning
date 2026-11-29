@@ -52,9 +52,8 @@
 </head>
 
 <body>
-
     <div class="thankyou-container">
-        <h2>Terima Kasih, {{ $nama }}! 🎉</h2>
+        <h2>Terima Kasih, {{ $nama ?? 'Pengguna' }}! 🎉</h2>
 
         <p class="lead">
             Pertanyaan Anda telah berhasil dikirim.
@@ -62,17 +61,16 @@
 
         <blockquote>
             <strong>Pertanyaan Anda:</strong><br>
-            "{{ $pertanyaan }}"
+            "{{ $pertanyaan ?? 'Belum ada pertanyaan' }}"
         </blockquote>
 
         <p class="email-info mt-4">
             Pertanyaan Anda akan segera kami tanggapi dan balas melalui email
-            <strong>{{ $email }}</strong>.
+            <strong>{{ $email ?? 'Email tidak tersedia' }}</strong>.
         </p>
 
-        <a href="{{ url('/') }}" class="btn btn-primary mt-4">Kembali ke Beranda</a>
+        <a href="{{ route('home') }}" class="btn btn-primary mt-4">Kembali ke Beranda</a>
     </div>
-
 </body>
 
 </html>
